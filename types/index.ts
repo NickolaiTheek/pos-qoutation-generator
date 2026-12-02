@@ -1,4 +1,5 @@
 export type Category = "Hardware" | "Software" | "Service" | "Support";
+export type ZeroPriceLabel = "Free" | "—";
 export type QuotationStatus = "Draft" | "Sent" | "Accepted" | "Rejected";
 export type InvoiceStatus = "Draft" | "Unpaid" | "Paid" | "Cancelled";
 
@@ -20,6 +21,7 @@ export interface Product {
   description?: string | null;
   category: string;
   defaultPrice: number;
+  zeroPriceLabel?: ZeroPriceLabel;
   warranty?: string | null;
   isActive: boolean;
   createdAt: Date;
@@ -34,6 +36,7 @@ export interface LineItem {
   category?: string;
   quantity: number;
   unitPrice: number;
+  zeroPriceLabel?: ZeroPriceLabel;
   discount: number;
   total: number;
   warranty?: string;
@@ -48,6 +51,7 @@ export interface QuotationItem {
   category?: string | null;
   quantity: number;
   unitPrice: number;
+  zeroPriceLabel?: ZeroPriceLabel;
   discount: number;
   total: number;
   warranty?: string | null;
@@ -78,6 +82,7 @@ export interface InvoiceItem {
   category?: string | null;
   quantity: number;
   unitPrice: number;
+  zeroPriceLabel?: ZeroPriceLabel;
   discount: number;
   total: number;
   warranty?: string | null;

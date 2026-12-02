@@ -17,6 +17,7 @@ const schema = z.object({
   description: z.string().optional(),
   category: z.enum(["Hardware", "Software", "Service", "Support"]),
   defaultPrice: z.preprocess((v) => parseFloat(String(v)), z.number().min(0, "Price must be 0 or more")),
+  zeroPriceLabel: z.enum(["Free", "—"]),
   warranty: z.string().optional(),
   isActive: z.boolean().optional(),
 });
@@ -47,6 +48,7 @@ export default function ProductForm({ product, onSuccess, onCancel }: ProductFor
       description: product?.description ?? "",
       category: (product?.category as FormData["category"]) ?? "Hardware",
       defaultPrice: product?.defaultPrice ?? 0,
+      zeroPriceLabel: product?.zeroPriceLabel ?? "—",
       warranty: product?.warranty ?? "",
       isActive: product?.isActive ?? true,
     },
@@ -102,6 +104,14 @@ export default function ProductForm({ product, onSuccess, onCancel }: ProductFor
           />
           {errors.defaultPrice && <p className="text-xs text-red-500">{errors.defaultPrice.message}</p>}
         </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="zeroPriceLabel">When price is 0, show</Label>
+        <Select id="zeroPriceLabel" {...register("zeroPriceLabel")}>
+          <option value="—">— (Price to be confirmed)</option>
+          <option value="Free">Free</option>
+        </Select>
       </div>
 
       <div className="space-y-1.5">

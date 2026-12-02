@@ -20,6 +20,7 @@ const itemSchema = z.object({
   category: z.string().optional().default("General"),
   quantity: z.number().min(0),
   unitPrice: z.number().min(0),
+  zeroPriceLabel: z.enum(["Free", "—"]).optional(),
   discount: z.number().min(0).default(0),
   warranty: z.string().optional(),
 });
@@ -109,6 +110,7 @@ export async function POST(req: NextRequest) {
         category: item.category || "General",
         quantity: item.quantity,
         unitPrice: item.unitPrice,
+        zeroPriceLabel: item.zeroPriceLabel ?? "Free",
         discount: item.discount,
         total: item.quantity * item.unitPrice - item.discount,
         warranty: item.warranty || null,

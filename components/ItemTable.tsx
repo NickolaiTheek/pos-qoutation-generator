@@ -30,6 +30,7 @@ const emptyItem = (): LineItem => ({
   category: "General",
   quantity: 1,
   unitPrice: 0,
+  zeroPriceLabel: "—",
   discount: 0,
   total: 0,
   warranty: "",
@@ -64,6 +65,7 @@ export default function ItemTable({ items, products, onChange, readOnly }: ItemT
         description: product.description ?? "",
         category: product.category ?? "General",
         unitPrice: product.defaultPrice,
+        zeroPriceLabel: product.zeroPriceLabel ?? "—",
         warranty: product.warranty ?? "",
         total: item.quantity * product.defaultPrice - item.discount,
       };
@@ -97,9 +99,9 @@ export default function ItemTable({ items, products, onChange, readOnly }: ItemT
                   {item.warranty && <p className="text-xs text-blue-600 mt-0.5">{item.warranty}</p>}
                 </td>
                 <td className="py-3 px-3 text-center text-gray-700">{item.quantity}</td>
-                <td className="py-3 px-3 text-right text-gray-700">{item.unitPrice === 0 ? <span className="text-green-600 font-semibold">Free</span> : formatCurrency(item.unitPrice)}</td>
+                <td className="py-3 px-3 text-right text-gray-700">{item.unitPrice === 0 ? item.zeroPriceLabel ?? "Free" : formatCurrency(item.unitPrice)}</td>
                 <td className="py-3 px-3 text-right text-gray-500">{item.discount > 0 ? formatCurrency(item.discount) : "—"}</td>
-                <td className="py-3 px-3 text-right font-semibold text-gray-800">{item.total === 0 ? <span className="text-green-600">Free</span> : formatCurrency(item.total)}</td>
+                <td className="py-3 px-3 text-right font-semibold text-gray-800">{item.total === 0 && item.unitPrice === 0 ? item.zeroPriceLabel ?? "Free" : formatCurrency(item.total)}</td>
               </tr>
             ))}
           </tbody>
@@ -134,7 +136,7 @@ export default function ItemTable({ items, products, onChange, readOnly }: ItemT
               <th className="pb-2 text-left text-xs font-medium text-gray-500 uppercase pl-2">Description</th>
               <th className="pb-2 text-left text-xs font-medium text-gray-500 uppercase pl-2 w-28">Category</th>
               <th className="pb-2 text-left text-xs font-medium text-gray-500 uppercase pl-2 w-16">Qty *</th>
-              <th className="pb-2 text-left text-xs font-medium text-gray-500 uppercase pl-2 w-28">Unit Price *</th>
+              <th className="pb-2 text-left text-xs font-medium text-gray-500 uppercase pl-2 w-28">Unit Price / Label</th>
               <th className="pb-2 text-left text-xs font-medium text-gray-500 uppercase pl-2 w-24">Discount</th>
               <th className="pb-2 text-left text-xs font-medium text-gray-500 uppercase pl-2">Warranty</th>
               <th className="pb-2 text-right text-xs font-medium text-gray-500 uppercase pl-2 w-28">Total</th>
@@ -229,6 +231,15 @@ export default function ItemTable({ items, products, onChange, readOnly }: ItemT
                     onChange={(e) => updateItem(i, "unitPrice", parseFloat(e.target.value) || 0)}
                     className="w-28"
                   />
+                  {item.unitPrice === 0 && <select
+                    aria-label="Zero price display"
+                    className="mt-1 w-28 rounded border border-gray-200 bg-white px-1 py-1 text-xs"
+                    value={item.zeroPriceLabel ?? "Free"}
+                    onChange={(e) => updateItem(i, "zeroPriceLabel", e.target.value)}
+                  >
+                    <option value="—">—</option>
+                    <option value="Free">Free</option>
+                  </select>}
                 </td>
                 <td className="py-2 pr-2">
                   <Input
@@ -269,7 +280,7 @@ export default function ItemTable({ items, products, onChange, readOnly }: ItemT
                   </div>
                 </td>
                 <td className="py-2 pr-2 text-right font-medium whitespace-nowrap">
-                  {item.total === 0 ? <span className="text-green-600 font-semibold">Free</span> : <span className="text-gray-700">{formatCurrency(item.total)}</span>}
+                  {item.total === 0 && item.unitPrice === 0 ? item.zeroPriceLabel ?? "Free" : formatCurrency(item.total)}
                 </td>
                 <td className="py-2">
                   <button

@@ -8,6 +8,7 @@ const productSchema = z.object({
   description: z.string().optional(),
   category: z.enum(["Hardware", "Software", "Service", "Support"]),
   defaultPrice: z.number().min(0),
+  zeroPriceLabel: z.enum(["Free", "—"]).optional(),
   warranty: z.string().optional(),
   isActive: z.boolean().optional(),
 });
@@ -24,6 +25,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       description: data.description || null,
       category: data.category,
       defaultPrice: data.defaultPrice,
+      zeroPriceLabel: data.zeroPriceLabel ?? "—",
       warranty: data.warranty || null,
       isActive: data.isActive ?? true,
       updatedAt: serverTimestamp(),

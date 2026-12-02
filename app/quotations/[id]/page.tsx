@@ -64,6 +64,7 @@ export default function QuotationDetailPage() {
             category: i.category || "General",
             quantity: i.quantity,
             unitPrice: i.unitPrice,
+            zeroPriceLabel: i.zeroPriceLabel ?? "Free",
             discount: i.discount,
             warranty: i.warranty,
           })),

@@ -95,7 +95,7 @@ export default function ProductsPage() {
                       </Badge>
                     </td>
                     <td className="px-4 py-3 text-right font-medium text-gray-700">
-                      {formatCurrency(p.defaultPrice)}
+                      {p.defaultPrice === 0 ? p.zeroPriceLabel ?? "—" : formatCurrency(p.defaultPrice)}
                     </td>
                     <td className="px-4 py-3 text-gray-500 text-xs hidden md:table-cell">{p.warranty ?? "—"}</td>
                     <td className="px-4 py-3 text-center">

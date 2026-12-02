@@ -306,10 +306,10 @@ export default function PrintableInvoice({
                         </td>
                         <td style={p({ padding: `${rowPad}px 6px`, textAlign: "center", verticalAlign: "top", color: INK2, fontWeight: 600 })}>{item.quantity ? item.quantity : <span style={p({ color: FAINT })}>—</span>}</td>
                         <td style={p({ padding: `${rowPad}px 6px`, textAlign: "right", verticalAlign: "top", color: MUTE, whiteSpace: "nowrap" })}>
-                          {(item.unitPrice ?? 0) === 0 ? <span style={p({ fontWeight: 700, color: INK, letterSpacing: "0.5px" })}>Free</span> : formatCurrency(item.unitPrice ?? 0)}
+                          {(item.unitPrice ?? 0) === 0 ? <span style={p({ fontWeight: 700, color: INK, letterSpacing: "0.5px" })}>{item.zeroPriceLabel ?? "Free"}</span> : formatCurrency(item.unitPrice ?? 0)}
                         </td>
                         <td style={p({ padding: `${rowPad}px 0 ${rowPad}px 6px`, textAlign: "right", verticalAlign: "top", fontWeight: 700, color: INK, whiteSpace: "nowrap" })}>
-                          {(item.total ?? 0) === 0 ? <span style={p({ fontWeight: 700, color: INK, letterSpacing: "0.5px" })}>Free</span> : formatCurrency(item.total ?? 0)}
+                          {(item.total ?? 0) === 0 && (item.unitPrice ?? 0) === 0 ? <span style={p({ fontWeight: 700, color: INK, letterSpacing: "0.5px" })}>{item.zeroPriceLabel ?? "Free"}</span> : formatCurrency(item.total ?? 0)}
                         </td>
                       </tr>
                     ))}

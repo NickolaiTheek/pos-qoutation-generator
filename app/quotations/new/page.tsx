@@ -14,7 +14,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 function emptyItem(): LineItem {
-  return { productId: "", name: "", description: "", quantity: 1, unitPrice: 0, discount: 0, warranty: "", total: 0 };
+  return { productId: "", name: "", description: "", quantity: 1, unitPrice: 0, zeroPriceLabel: "—", discount: 0, warranty: "", total: 0 };
 }
 
 export default function NewQuotationPage() {
@@ -60,6 +60,7 @@ export default function NewQuotationPage() {
             category: i.category || "General",
             quantity: i.quantity,
             unitPrice: i.unitPrice,
+            zeroPriceLabel: i.zeroPriceLabel ?? "Free",
             discount: i.discount,
             warranty: i.warranty,
           })),
