@@ -388,7 +388,7 @@ export default function PrintableInvoice({
                   <div style={p({ borderBottom: `1px solid ${LINE2}`, height: "28px", marginBottom: "4px" })} />
                   <p style={p({ fontSize: "11.5px", fontWeight: 800, color: INK, margin: "0 0 2px 0", letterSpacing: "0.3px" })}>{s.title}</p>
                   <p style={p({ fontSize: "10.5px", fontWeight: 600, color: MUTE,  margin: "0 0 1px 0" })}>{s.role}</p>
-                  <p style={p({ fontSize: "10.5px",  color: FAINT, margin: 0 })}>{s.sub}</p>
+                  <p style={p({ fontSize: "12.5px", fontWeight: 600, color: INK2, margin: "1px 0 0 0" })}>{s.sub}</p>
                 </div>
               ))}
             </div>
