@@ -188,7 +188,11 @@ export default function PrintableInvoice({
     }
     const frame = frameRef.current;
     if (!frame) return;
-    const overflow = frame.scrollHeight - frame.clientHeight;
+    const lastChild = frame.lastElementChild as HTMLElement | null;
+    const overflow = Math.max(
+      frame.scrollHeight - frame.clientHeight,
+      lastChild ? lastChild.getBoundingClientRect().bottom - frame.getBoundingClientRect().bottom + 8 : 0
+    );
     if (overflow <= 1) return;
     const rows = Math.max(1, frame.querySelectorAll("[data-item-row]").length);
     const next = Math.max(1, rowPad - overflow / (rows * 2) - 0.25);
@@ -276,7 +280,7 @@ export default function PrintableInvoice({
         {/* ── ITEMS ── */}
         <div
           ref={frameRef}
-          style={p({ padding: "0 11mm", flex: 1, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "10px", position: "relative", zIndex: 1 })}
+          style={p({ padding: "0 11mm 8px", flex: 1, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: tight ? "6px" : "10px", position: "relative", zIndex: 1 })}
         >
           {categoryOrder.map((cat) => {
             const catItems  = grouped[cat];
@@ -285,7 +289,7 @@ export default function PrintableInvoice({
             const catTotal  = catSub - catDisc;
 
             return (
-              <div key={cat}>
+              <div key={cat} style={p({ flexShrink: 0 })}>
                 <table style={p({ width: "100%", borderCollapse: "collapse", fontSize: "11px" })}>
                   <thead>
                     {/* Category header — ink text + hairline rule, no filled bar */}
@@ -344,7 +348,7 @@ export default function PrintableInvoice({
           })}
 
           {/* ── GRAND TOTAL + PAYMENT SUMMARY ── */}
-          <div style={p({ display: "flex", justifyContent: "flex-end", minWidth: 0 })}>
+          <div style={p({ display: "flex", justifyContent: "flex-end", minWidth: 0, flexShrink: 0 })}>
             <div style={p({ width: "280px", maxWidth: "100%", minWidth: 0, border: `1.5px solid ${INK}`, borderRadius: "4px", overflow: "hidden" })}>
               <div style={p({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", padding: "11px 16px", background: IVORY })}>
                 <span style={p({ color: MUTE, fontSize: "11px", fontWeight: 700, letterSpacing: "1.5px", textTransform: "uppercase" })}>Grand Total</span>
@@ -368,7 +372,7 @@ export default function PrintableInvoice({
 
           {/* ── NOTE (only if explicitly set) ── */}
           {invoice.note && (
-            <div style={p({ background: IVORY, borderLeft: `2px solid ${LINE2}`, padding: "6px 10px", borderRadius: "0 4px 4px 0" })}>
+            <div style={p({ background: IVORY, borderLeft: `2px solid ${LINE2}`, padding: "6px 10px", borderRadius: "0 4px 4px 0", flexShrink: 0 })}>
               <p style={p({ fontWeight: 700, fontSize: "10px", textTransform: "uppercase", color: FAINT, margin: "0 0 2px 0", letterSpacing: "1.2px" })}>Note</p>
               <p style={p({ fontSize: "10px", lineHeight: 1.35, color: INK2, margin: 0 })}>
                 {invoice.note.replace(/We will visit your location and complete the full POS system setup\.?\s*/gi, "").trim()}
@@ -377,7 +381,7 @@ export default function PrintableInvoice({
           )}
 
           {/* ── SIGNATURES ── */}
-          <div style={p({ pageBreakInside: "avoid" })}>
+          <div style={p({ pageBreakInside: "avoid", flexShrink: 0 })}>
             <div style={p({ display: "flex", justifyContent: "space-between", gap: "16px" })}>
               {[
                 { title: "Authorized By", role: "Co-Founder", sub: businessName },
@@ -385,7 +389,7 @@ export default function PrintableInvoice({
                 { title: "Accepted By",   role: "Client", sub: invoice.customer?.name || "Customer Acknowledgement" },
               ].map((s, i) => (
                 <div key={i} style={p({ flex: "1 1 0", textAlign: "center" })}>
-                  <div style={p({ borderBottom: `1px solid ${LINE2}`, height: "28px", marginBottom: "4px" })} />
+                  <div style={p({ borderBottom: `1px solid ${LINE2}`, height: "20px", marginBottom: "4px" })} />
                   <p style={p({ fontSize: "11.5px", fontWeight: 800, color: INK, margin: "0 0 2px 0", letterSpacing: "0.3px" })}>{s.title}</p>
                   <p style={p({ fontSize: "10.5px", fontWeight: 600, color: MUTE,  margin: "0 0 1px 0" })}>{s.role}</p>
                   <p style={p({ fontSize: "12.5px", fontWeight: 600, color: INK2, margin: "1px 0 0 0" })}>{s.sub}</p>
