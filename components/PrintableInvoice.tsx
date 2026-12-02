@@ -409,7 +409,7 @@ export default function PrintableInvoice({
       {/* ══════════════════════════════════════════════════ */}
       {/* PAGE 2 — WARRANTY CONDITIONS                      */}
       {/* ══════════════════════════════════════════════════ */}
-      <div className="print-page" style={p({ background: PAPER, width: "210mm", margin: "0 auto", boxSizing: "border-box", display: "flex", flexDirection: "column", pageBreakBefore: "always", minHeight: "297mm", position: "relative", WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" })}>
+      <div className="print-page" style={p({ background: PAPER, width: "210mm", margin: "0 auto", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "297mm", position: "relative", WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" })}>
 
         <Header />
 
